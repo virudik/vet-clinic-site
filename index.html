@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Врач приезжает на дом — Название клиники</title>
+  <meta name="description" content="Выездная ветеринарная помощь в Москве и за МКАД. Врач приезжает к питомцу домой. Обычный выезд в пределах МКАД — от 900 руб.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!--
+    Контакты и тексты первого экрана: data/site.json
+    Прайс: data/price.json
+    Как править сайт: README.md
+  -->
+  <a class="skip" href="#main">К содержанию</a>
+  <p class="draft" id="draft" hidden>Черновик: замените название, телефон и мессенджеры в файле data/site.json.</p>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <svg class="paw" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="12" cy="14" r="5"/>
+          <circle cx="22" cy="9" r="5"/>
+          <circle cx="32" cy="12" r="5"/>
+          <circle cx="38" cy="21" r="4.5"/>
+          <ellipse cx="24" cy="31" rx="12" ry="9.5"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name js-clinic">Название клиники</span>
+          <span class="brand-city js-area">Москва и за МКАД</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a>
+        <a href="#price">Прайс</a>
+        <a href="#patients">Пациенты</a>
+        <a href="#contacts">Запись</a>
+      </nav>
+      <a class="btn btn-primary header-call js-phone" href="tel:+70000000000">Позвонить</a>
+      <details class="nav-mobile">
+        <summary>Меню</summary>
+        <nav aria-label="Разделы сайта">
+          <a href="#services">Услуги</a>
+          <a href="#price">Прайс</a>
+          <a href="#patients">Пациенты</a>
+          <a href="#contacts">Запись</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Выездная ветеринарная помощь</p>
+          <h1 class="js-hero-title">Врач приезжает на дом</h1>
+          <p class="lead js-hero-lead">Осмотр, диагностика и помощь питомцу дома — без поездки в клинику.</p>
+          <p class="visit-price">
+            <strong class="js-hero-price">От 900 руб</strong>
+            <span class="js-hero-area-label">в пределах МКАД</span>
+          </p>
+          <p class="fine">В стоимость вызова входит только приезд врача. Обычный выезд — с 10:00 до 22:00, ориентир 1,5–2 часа. Процедуры и расходники считаются по прайсу.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary js-phone" href="tel:+70000000000">Позвонить</a>
+            <a class="btn btn-ghost js-tg" href="https://t.me/username" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="btn btn-ghost js-wa" href="https://wa.me/70000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+          <details class="visit-more" id="visit-more" hidden>
+            <summary>Все варианты выезда</summary>
+            <ul id="visit-options"></ul>
+          </details>
+        </div>
+        <figure class="hero-figure">
+          <img
+            class="js-hero-img"
+            src="images/01.webp"
+            width="720"
+            height="1280"
+            alt="Чёрно-белый спаниель сидит на траве в саду, красный ошейник"
+            fetchpriority="high"
+          >
+          <figcaption>Выезд туда, где питомец живёт</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="steps" aria-label="Как проходит выезд">
+      <ol class="wrap steps-list">
+        <li>
+          <strong>Звонок или сообщение</strong>
+          <span>Телефон, Telegram или WhatsApp. Формы на сайте нет.</span>
+        </li>
+        <li>
+          <strong>Врач выезжает</strong>
+          <span>В пределах МКАД обычно за 1,5–2 часа, с 10:00 до 22:00.</span>
+        </li>
+        <li>
+          <strong>Помощь дома</strong>
+          <span>Осмотр и процедуры по прайсу. Выезд оплачивается отдельно.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <h2>Услуги</h2>
+        <p class="section-lead">Разделы прайса. Нажмите на строку, чтобы открыть цены.</p>
+        <div id="service-groups" class="groups">
+          <p class="loading">Загружаем разделы…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-price" id="price">
+      <div class="wrap">
+        <h2>Прайс</h2>
+        <p class="section-lead">Полный перечень из прайса. Если суммы в файле нет, строка показана как «по договорённости».</p>
+        <div class="price-tools">
+          <label class="field">
+            <span class="visually-hidden">Поиск по прайсу</span>
+            <input id="price-search" type="search" placeholder="Найти услугу: вакцинация, УЗИ, кастрация" autocomplete="off" enterkeyhint="search">
+          </label>
+          <label class="field">
+            <span class="visually-hidden">Раздел прайса</span>
+            <select id="price-category">
+              <option value="">Все разделы</option>
+            </select>
+          </label>
+        </div>
+        <p id="price-count" class="price-count" aria-live="polite">Загружаем прайс…</p>
+        <div id="price-list"></div>
+        <p id="price-empty" class="empty" hidden>Ничего не найдено. Попробуйте другое слово или выберите «Все разделы».</p>
+      </div>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="wrap">
+        <h2>Примечания к ценам</h2>
+        <div id="notes-list" class="notes">
+          <p class="loading">Загружаем примечания…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="patients">
+      <div class="wrap">
+        <h2>Наши пациенты</h2>
+        <p class="section-lead">Собаки и щенки дома. На этих снимках нет врачей и помещений клиники.</p>
+        <div id="gallery" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="wrap contact-card">
+        <div>
+          <h2>Запись</h2>
+          <p>Позвоните или напишите в мессенджер. Заявки с сайта никуда не отправляются: время согласуете напрямую.</p>
+          <p class="phone-line"><a class="js-phone" href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+          <p class="contact-row" id="address-row"><span>Адрес</span> <span class="js-address">Адрес клиники</span></p>
+          <p class="contact-hours">Обычный выезд в пределах МКАД — с 10:00 до 22:00. Ночной, экстренный и выезд за МКАД указаны в прайсе отдельно.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary js-phone" href="tel:+70000000000">Позвонить</a>
+          <a class="btn btn-ghost js-tg" href="https://t.me/username" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="btn btn-ghost js-wa" href="https://wa.me/70000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name js-clinic">Название клиники</p>
+      <p>Выездная ветеринарная помощь. <span class="js-area">Москва и за МКАД</span>.</p>
+      <p>Цены опубликованы как в прайсе. В стоимость вызова входит только приезд врача.</p>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Фото">
+    <div class="lightbox-bar">
+      <button type="button" class="btn btn-ghost" id="lightbox-prev">Назад</button>
+      <button type="button" class="btn btn-ghost" id="lightbox-next">Дальше</button>
+      <button type="button" class="btn btn-primary" id="lightbox-close">Закрыть</button>
+    </div>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <noscript>
+    <p class="draft">Чтобы увидеть прайс, включите JavaScript. Сайт статический: данные лежат в data/price.json и data/site.json.</p>
+  </noscript>
+  <script src="js/main.js"></script>
+</body>
+</html>
