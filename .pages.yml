@@ -1,0 +1,228 @@
+# Pages CMS (https://app.pagescms.org) — формы для правки сайта без Git.
+# Документация: https://pagescms.org/docs/configuration/
+
+media:
+  - name: images
+    label: Картинки
+    input: images
+    output: images
+    extensions: [webp, jpg, jpeg, png, svg]
+    maxsize: 5MB
+
+content:
+  - name: site
+    label: Контакты и тексты
+    type: file
+    path: data/site.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: clinicName
+        label: Название клиники
+        type: string
+        description: Показывается в шапке, в подвале и в заголовке вкладки браузера.
+      - name: phoneDisplay
+        label: Телефон (как показывать)
+        type: string
+        description: 'Например: +7 (980) 138-67-84'
+      - name: phoneTel
+        label: Телефон для звонка по кнопке
+        type: string
+        description: 'Тот же номер, только цифры и плюс: +79801386784'
+        pattern:
+          regex: '^\+\d{6,15}$'
+          message: 'Только плюс и цифры, например +79801386784'
+      - name: address
+        label: Адрес
+        type: string
+        description: Если пусто или «Адрес клиники», строка адреса на сайте не показывается.
+      - name: hours
+        label: Часы работы
+        type: string
+        description: 'Например: Ежедневно с 10:00 до 22:00. Если пусто, строка не показывается.'
+      - name: area
+        label: Район работы
+        type: string
+        description: 'Подпись под названием, например: Москва и за МКАД'
+      - name: heroTitle
+        label: Заголовок первого экрана
+        type: string
+      - name: heroLead
+        label: Текст под заголовком
+        type: text
+      - name: heroAreaLabel
+        label: Подпись рядом с ценой выезда
+        type: string
+      - name: telegramUrl
+        label: Ссылка на Telegram
+        type: string
+        description: 'https://t.me/имя. Пока стоит https://t.me/username, кнопка ведёт в никуда.'
+      - name: telegramLabel
+        label: Подпись кнопки Telegram
+        type: string
+      - name: whatsappUrl
+        label: Ссылка на WhatsApp
+        type: string
+        description: 'https://wa.me/ и номер без плюса, например https://wa.me/79801386784'
+      - name: whatsappLabel
+        label: Подпись кнопки WhatsApp
+        type: string
+      - name: heroImage
+        label: Фото первого экрана
+        type: object
+        fields:
+          - name: src
+            label: Файл
+            type: image
+          - name: alt
+            label: Описание фото (для незрячих и поиска)
+            type: string
+          - name: width
+            label: Ширина, px
+            type: number
+          - name: height
+            label: Высота, px
+            type: number
+      - name: gallery
+        label: Галерея «Наши пациенты»
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{caption}'
+        fields:
+          - name: src
+            label: Файл
+            type: image
+          - name: caption
+            label: Подпись
+            type: string
+          - name: alt
+            label: Описание фото
+            type: string
+          - name: width
+            label: Ширина, px
+            type: number
+          - name: height
+            label: Высота, px
+            type: number
+
+  - name: price
+    label: Прайс
+    type: file
+    path: data/price.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Название прайса
+        type: string
+      - name: categories
+        label: Разделы прайса
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Название раздела
+            type: string
+            required: true
+          - name: source
+            hidden: true
+            type: string
+          - name: items
+            label: Услуги
+            component: items
+          - name: subcategories
+            label: Подразделы
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{name}'
+            fields:
+              - name: name
+                label: Название подраздела
+                type: string
+              - name: source
+                hidden: true
+                type: string
+              - name: items
+                label: Услуги
+                component: items
+      - name: notes
+        label: Примечания к ценам
+        type: text
+        list: true
+
+components:
+  items:
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{service} — {price.text}'
+    fields:
+      - name: service
+        label: Услуга
+        type: text
+        required: true
+      - name: source
+        hidden: true
+        type: string
+      - name: sources
+        hidden: true
+        type: object
+        fields: []
+      - name: flag
+        hidden: true
+        type: string
+      - name: price_missing
+        hidden: true
+        type: boolean
+      - name: suspicious_price
+        hidden: true
+        type: object
+        fields: []
+      - name: price_variants
+        hidden: true
+        type: object
+        list: true
+        fields:
+          - name: price
+            type: string
+          - name: copies
+            type: string
+            list: true
+      - name: price_from_copies
+        hidden: true
+        type: string
+      - name: price
+        label: Цена
+        type: object
+        description: Оставьте пустым, если цена договорная — на сайте будет «по договорённости».
+        fields:
+          - name: text
+            label: Цена, как на сайте
+            type: string
+            description: 'Например: От 1500 руб'
+          - name: amount
+            label: Сумма числом
+            type: number
+            description: Только число, без «руб». Из него берётся крупная цена «Выезд на дом».
+          - name: from
+            label: Цена «от»
+            type: boolean
+          - name: unit
+            label: Единица
+            type: string
+
+settings:
+  content:
+    merge: true

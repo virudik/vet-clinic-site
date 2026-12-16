@@ -156,11 +156,42 @@
   function bindPhones(href, label) {
     document.querySelectorAll("a.js-phone").forEach(function (link) {
       if (href) link.href = href;
-      if (link.classList.contains("header-call") || link.classList.contains("btn")) {
-        link.textContent = "Позвонить";
-      } else if (label) {
+      // Кнопки сохраняют свою подпись («Позвонить», «Вызвать врача»), номер получают только ссылки с номером.
+      if (link.classList.contains("js-phone-number") && label) {
         link.textContent = label;
       }
+    });
+  }
+
+  function formatRub(item) {
+    if (item && item.price && typeof item.price.amount === "number") {
+      return String(item.price.amount).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+    }
+    return priceLabel(item);
+  }
+
+  var ICONS = {
+    "Выезд": '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M12 17.2s-2.6-1.6-2.6-3.3a1.5 1.5 0 0 1 2.6-.9 1.5 1.5 0 0 1 2.6.9c0 1.7-2.6 3.3-2.6 3.3z"/>',
+    "Осмотр": '<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M4 3h3M13 3h3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
+    "Диагностика и анализы": '<path d="M9 3h6"/><path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/>',
+    "Процедуры": '<path d="m14.5 3.5 6 6"/><path d="m17 6-9.5 9.5L4 19l1-4L14.5 5.5"/><path d="m11 8 3 3"/><path d="M19 16v4M17 18h4"/>',
+    "Уход и профилактика": '<circle cx="12" cy="14" r="3"/><circle cx="6.5" cy="9" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="17.5" cy="9" r="1.8"/>',
+    "Хирургия и анестезия": '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.2 7.7 20 18"/><path d="M8.2 16.3 20 6"/>',
+    "Эвтаназия и кремация": '<path d="M12 20s-7-4.2-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.8 12 20 12 20z"/>',
+    "Другие разделы": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 11h7M8.5 15h7"/>'
+  };
+
+  function decorateGroups() {
+    document.querySelectorAll("#service-groups .group").forEach(function (card, i) {
+      var h = card.querySelector("h3");
+      if (!h || card.querySelector(".group-icon")) return;
+      var paths = ICONS[h.textContent.trim()] || ICONS["Другие разделы"];
+      var icon = document.createElement("span");
+      icon.className = "group-icon tone-" + (i % 4);
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + paths + "</svg>";
+      card.insertBefore(icon, h);
+      card.setAttribute("data-reveal", "");
     });
   }
 
@@ -191,8 +222,7 @@
 
   function fillVisitOptions(category) {
     var list = document.getElementById("visit-options");
-    var box = document.getElementById("visit-more");
-    if (!list || !box || !category) return;
+    if (!list || !category) return;
     list.textContent = "";
     (category.items || []).forEach(function (item) {
       var li = el("li");
@@ -202,7 +232,6 @@
       li.appendChild(cost);
       list.appendChild(li);
     });
-    box.hidden = list.children.length === 0;
   }
 
   function findVisitCategory(price) {
@@ -229,12 +258,23 @@
     setText(".js-hero-area-label", site.heroAreaLabel || "в пределах МКАД");
     setText(".js-address", site.address || "");
 
+    var address = String(site.address || "").trim();
+    setText(".js-address", address);
     var addressRow = document.getElementById("address-row");
-    if (addressRow) addressRow.hidden = !String(site.address || "").trim();
+    if (addressRow) addressRow.hidden = !address || address === "Адрес клиники";
+
+    var hours = String(site.hours || "").trim();
+    setText(".js-hours", hours);
+    var hoursRow = document.getElementById("hours-row");
+    if (hoursRow) hoursRow.hidden = !hours;
 
     var visit = findVisitCategory(price);
     var mkad = findMkadItem(visit);
-    if (mkad) setText(".js-hero-price", priceLabel(mkad));
+    if (mkad) {
+      setText(".js-hero-price", priceLabel(mkad));
+      setText(".js-visit-price", formatRub(mkad));
+      setText(".js-visit-service", mkad.service || "");
+    }
     fillVisitOptions(visit);
 
     var tel = safeTel(site.phoneTel || site.phoneDisplay);
@@ -258,7 +298,32 @@
     document.title = (site.heroTitle || "Врач приезжает на дом") + " — " + name;
 
     renderGallery(site.gallery || []);
+    decorateGroups();
+    setupReveal();
     syncHeaderHeight();
+  }
+
+  function setupReveal() {
+    var nodes = document.querySelectorAll("[data-reveal], .price-block, .note, .shot");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      nodes.forEach(function (n) { n.classList.add("is-visible"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    nodes.forEach(function (n, i) {
+      if (n.classList.contains("is-visible")) return;
+      n.classList.add("reveal");
+      n.style.transitionDelay = ((i % 4) * 70) + "ms";
+      io.observe(n);
+    });
   }
 
   function renderGroups(categories) {

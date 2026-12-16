@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html favicon.svg _site/
-          cp -a css js data images _site/
+          cp -a css js data images fonts _site/
           touch _site/.nojekyll
 
       - name: Configure Pages

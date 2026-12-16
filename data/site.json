@@ -4,13 +4,14 @@
   "heroTitle": "Врач приезжает на дом",
   "heroLead": "Осмотр, диагностика и помощь питомцу дома — без поездки в клинику.",
   "heroAreaLabel": "в пределах МКАД",
-  "phoneDisplay": "+7 (000) 000-00-00",
-  "phoneTel": "+70000000000",
+  "phoneDisplay": "+7 (980) 138-67-84",
+  "phoneTel": "+79801386784",
   "telegramUrl": "https://t.me/username",
   "telegramLabel": "Telegram",
   "whatsappUrl": "https://wa.me/70000000000",
   "whatsappLabel": "WhatsApp",
   "address": "Адрес клиники",
+  "hours": "",
   "heroImage": {
     "src": "images/01.webp",
     "width": 720,
@@ -115,6 +116,76 @@
       "height": 1280,
       "alt": "Чёрно-белый спаниель спит на полу, положив голову на лапы",
       "caption": "Спаниель отдыхает"
+    },
+    {
+      "src": "images/samoyed.webp",
+      "width": 972,
+      "height": 1100,
+      "alt": "Белый самоед сидит на дорожке",
+      "caption": "Самоед"
+    },
+    {
+      "src": "images/corgi.webp",
+      "width": 1046,
+      "height": 1100,
+      "alt": "Вельш-корги пемброк лежит на садовой скамейке",
+      "caption": "Корги"
+    },
+    {
+      "src": "images/pomeranian.webp",
+      "width": 820,
+      "height": 1051,
+      "alt": "Пушистый рыжий померанский шпиц сидит на диване",
+      "caption": "Померанский шпиц"
+    },
+    {
+      "src": "images/french-bulldog.webp",
+      "width": 1000,
+      "height": 750,
+      "alt": "Чёрно-белый французский бульдог стоит на лужайке",
+      "caption": "Французский бульдог"
+    },
+    {
+      "src": "images/maine-coon.webp",
+      "width": 1000,
+      "height": 666,
+      "alt": "Пушистая черепаховая кошка мейн-кун с зелёными глазами в траве",
+      "caption": "Мейн-кун"
+    },
+    {
+      "src": "images/cat.webp",
+      "width": 1100,
+      "height": 729,
+      "alt": "Полосатая кошка лежит на земле и смотрит в камеру",
+      "caption": "Кошка"
+    },
+    {
+      "src": "images/rabbit.webp",
+      "width": 742,
+      "height": 794,
+      "alt": "Пушистый рыжий декоративный кролик сидит на сене",
+      "caption": "Кролик"
+    },
+    {
+      "src": "images/guinea-pig.webp",
+      "width": 1000,
+      "height": 810,
+      "alt": "Трёхцветная морская свинка",
+      "caption": "Морская свинка"
+    },
+    {
+      "src": "images/budgie.webp",
+      "width": 825,
+      "height": 1100,
+      "alt": "Голубой волнистый попугайчик сидит на ладони",
+      "caption": "Волнистый попугайчик"
+    },
+    {
+      "src": "images/macaw.webp",
+      "width": 1100,
+      "height": 733,
+      "alt": "Красный попугай ара среди зелёных листьев",
+      "caption": "Попугай ара"
     }
   ]
 }

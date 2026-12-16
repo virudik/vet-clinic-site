@@ -4,10 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Врач приезжает на дом — Название клиники</title>
-  <meta name="description" content="Выездная ветеринарная помощь в Москве и за МКАД. Врач приезжает к питомцу домой. Обычный выезд в пределах МКАД — от 900 руб.">
-  <meta name="theme-color" content="#f3efe6">
+  <meta name="description" content="Выездная ветеринарная помощь в Москве и за МКАД. Врач приезжает к питомцу домой. Обычный выезд в пределах МКАД — от 1500 руб.">
+  <meta name="theme-color" content="#0f8f8a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/nunito-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <!--
@@ -16,18 +20,20 @@
     Как править сайт: README.md
   -->
   <a class="skip" href="#main">К содержанию</a>
-  <p class="draft" id="draft" hidden>Черновик: замените название, телефон и мессенджеры в файле data/site.json.</p>
+  <p class="draft" id="draft" hidden>Черновик: замените название клиники и ссылки мессенджеров в файле data/site.json.</p>
 
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top">
-        <svg class="paw" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="12" cy="14" r="5"/>
-          <circle cx="22" cy="9" r="5"/>
-          <circle cx="32" cy="12" r="5"/>
-          <circle cx="38" cy="21" r="4.5"/>
-          <ellipse cx="24" cy="31" rx="12" ry="9.5"/>
-        </svg>
+        <span class="paw-badge" aria-hidden="true">
+          <svg class="paw" viewBox="0 0 48 48">
+            <circle cx="12" cy="14" r="5"/>
+            <circle cx="22" cy="9" r="5"/>
+            <circle cx="32" cy="12" r="5"/>
+            <circle cx="38" cy="21" r="4.5"/>
+            <ellipse cx="24" cy="31" rx="12" ry="9.5"/>
+          </svg>
+        </span>
         <span class="brand-text">
           <span class="brand-name js-clinic">Название клиники</span>
           <span class="brand-city js-area">Москва и за МКАД</span>
@@ -35,15 +41,18 @@
       </a>
       <nav class="nav-desktop" aria-label="Разделы сайта">
         <a href="#services">Услуги</a>
+        <a href="#visit">Выезд</a>
         <a href="#price">Прайс</a>
         <a href="#patients">Пациенты</a>
         <a href="#contacts">Запись</a>
       </nav>
-      <a class="btn btn-primary header-call js-phone" href="tel:+70000000000">Позвонить</a>
+      <a class="header-phone js-phone js-phone-number" href="tel:+79801386784">+7 (980) 138-67-84</a>
+      <a class="btn btn-primary header-call js-phone" href="tel:+79801386784">Позвонить</a>
       <details class="nav-mobile">
         <summary>Меню</summary>
         <nav aria-label="Разделы сайта">
           <a href="#services">Услуги</a>
+          <a href="#visit">Выезд</a>
           <a href="#price">Прайс</a>
           <a href="#patients">Пациенты</a>
           <a href="#contacts">Запись</a>
@@ -54,51 +63,71 @@
 
   <main id="main">
     <section class="hero" id="top">
+      <span class="blob blob-a" aria-hidden="true"></span>
+      <span class="blob blob-b" aria-hidden="true"></span>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker">Выездная ветеринарная помощь</p>
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Выездная ветеринарная помощь</p>
           <h1 class="js-hero-title">Врач приезжает на дом</h1>
           <p class="lead js-hero-lead">Осмотр, диагностика и помощь питомцу дома — без поездки в клинику.</p>
-          <p class="visit-price">
-            <strong class="js-hero-price">От 900 руб</strong>
-            <span class="js-hero-area-label">в пределах МКАД</span>
-          </p>
-          <p class="fine">В стоимость вызова входит только приезд врача. Обычный выезд — с 10:00 до 22:00, ориентир 1,5–2 часа. Процедуры и расходники считаются по прайсу.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary js-phone" href="tel:+70000000000">Позвонить</a>
+            <a class="btn btn-call btn-lg js-phone" href="tel:+79801386784">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+              <span>Позвонить</span>
+            </a>
             <a class="btn btn-ghost js-tg" href="https://t.me/username" target="_blank" rel="noopener noreferrer">Telegram</a>
             <a class="btn btn-ghost js-wa" href="https://wa.me/70000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
-          <details class="visit-more" id="visit-more" hidden>
-            <summary>Все варианты выезда</summary>
-            <ul id="visit-options"></ul>
-          </details>
+          <p class="hero-phone-line"><a class="js-phone js-phone-number" href="tel:+79801386784">+7 (980) 138-67-84</a></p>
+          <div class="hero-chips">
+            <a class="price-chip" href="#visit">
+              <span class="price-chip-label">Выезд на дом</span>
+              <strong class="js-hero-price">От 1500 руб</strong>
+              <span class="js-hero-area-label">в пределах МКАД</span>
+            </a>
+            <span class="chip">с 10:00 до 22:00</span>
+            <span class="chip js-area">Москва и за МКАД</span>
+          </div>
+          <p class="fine">В стоимость вызова входит только приезд врача. Обычный выезд — с 10:00 до 22:00, ориентир 1,5–2 часа. Процедуры и расходники считаются по прайсу.</p>
         </div>
-        <figure class="hero-figure">
-          <img
-            class="js-hero-img"
-            src="images/01.webp"
-            width="720"
-            height="1280"
-            alt="Чёрно-белый спаниель сидит на траве в саду, красный ошейник"
-            fetchpriority="high"
-          >
-          <figcaption>Выезд туда, где питомец живёт</figcaption>
-        </figure>
+        <div class="hero-visual">
+          <figure class="hero-figure">
+            <img
+              class="js-hero-img"
+              src="images/01.webp"
+              width="720"
+              height="1280"
+              alt="Чёрно-белый спаниель сидит на траве в саду, красный ошейник"
+              fetchpriority="high"
+            >
+            <figcaption>Выезд туда, где питомец живёт</figcaption>
+          </figure>
+          <div class="float-card float-price" aria-hidden="true">
+            <span>Выезд на дом</span>
+            <strong class="js-visit-price">1 500 ₽</strong>
+          </div>
+          <div class="float-card float-pets" aria-hidden="true">
+            <span class="float-emoji">🐶 🐱 🐰 🦜</span>
+            <span>Собаки, кошки и другие питомцы</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="steps" aria-label="Как проходит выезд">
       <ol class="wrap steps-list">
-        <li>
+        <li data-reveal>
+          <span class="step-num">1</span>
           <strong>Звонок или сообщение</strong>
           <span>Телефон, Telegram или WhatsApp. Формы на сайте нет.</span>
         </li>
-        <li>
+        <li data-reveal>
+          <span class="step-num">2</span>
           <strong>Врач выезжает</strong>
           <span>В пределах МКАД обычно за 1,5–2 часа, с 10:00 до 22:00.</span>
         </li>
-        <li>
+        <li data-reveal>
+          <span class="step-num">3</span>
           <strong>Помощь дома</strong>
           <span>Осмотр и процедуры по прайсу. Выезд оплачивается отдельно.</span>
         </li>
@@ -107,6 +136,7 @@
 
     <section class="section" id="services">
       <div class="wrap">
+        <p class="eyebrow">Чем поможем</p>
         <h2>Услуги</h2>
         <p class="section-lead">Разделы прайса. Нажмите на строку, чтобы открыть цены.</p>
         <div id="service-groups" class="groups">
@@ -115,8 +145,30 @@
       </div>
     </section>
 
+    <section class="section visit-section" id="visit">
+      <div class="wrap">
+        <div class="visit-card" data-reveal>
+          <div class="visit-main">
+            <p class="eyebrow eyebrow-light">Выезд на дом</p>
+            <p class="visit-big"><span class="js-visit-price">1 500 ₽</span></p>
+            <p class="visit-sub js-visit-service">Выезд на дом в пределах МКАД</p>
+            <p class="visit-note">В стоимость вызова входит только приезд врача. Осмотр и процедуры оплачиваются по прайсу.</p>
+            <a class="btn btn-call btn-lg js-phone" href="tel:+79801386784">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+              <span>Вызвать врача</span>
+            </a>
+          </div>
+          <div class="visit-side">
+            <h3>Все варианты выезда</h3>
+            <ul id="visit-options" class="visit-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-price" id="price">
       <div class="wrap">
+        <p class="eyebrow">Цены</p>
         <h2>Прайс</h2>
         <p class="section-lead">Полный перечень из прайса. Если суммы в файле нет, строка показана как «по договорённости».</p>
         <div class="price-tools">
@@ -139,6 +191,7 @@
 
     <section class="section" id="notes">
       <div class="wrap">
+        <p class="eyebrow">Важно знать</p>
         <h2>Примечания к ценам</h2>
         <div id="notes-list" class="notes">
           <p class="loading">Загружаем примечания…</p>
@@ -146,25 +199,44 @@
       </div>
     </section>
 
-    <section class="section" id="patients">
+    <section class="section patients" id="patients">
       <div class="wrap">
-        <h2>Наши пациенты</h2>
-        <p class="section-lead">Собаки и щенки дома. На этих снимках нет врачей и помещений клиники.</p>
+        <p class="eyebrow">Наши пациенты</p>
+        <h2>Питомцы, которым мы помогаем</h2>
+        <p class="section-lead">Собаки разных пород, кошки, кролики, морские свинки и попугаи. Нажмите на снимок, чтобы открыть его крупно.</p>
         <div id="gallery" class="gallery-grid"></div>
+        <details class="credits">
+          <summary>Авторы добавленных фотографий</summary>
+          <ul>
+            <li>Самоед: <a href="https://commons.wikimedia.org/wiki/File:11.10.2015_Samoyed_(cropped).jpg" target="_blank" rel="noopener noreferrer">Alexander Patrikeev</a>, CC BY-SA 4.0</li>
+            <li>Корги: <a href="https://commons.wikimedia.org/wiki/File:14_year_old_Corgi.jpg" target="_blank" rel="noopener noreferrer">Nglengna</a>, CC BY-SA 4.0</li>
+            <li>Померанский шпиц: <a href="https://commons.wikimedia.org/wiki/File:2011_ThankYou.jpeg" target="_blank" rel="noopener noreferrer">Tiffany Chan</a>, CC BY 2.0</li>
+            <li>Французский бульдог: <a href="https://commons.wikimedia.org/wiki/File:Bouledogue_Fran%C3%A7ais_Bouli.JPG" target="_blank" rel="noopener noreferrer">JacWehrlin</a>, CC BY-SA 4.0</li>
+            <li>Мейн-кун: <a href="https://commons.wikimedia.org/wiki/File:Tortie_maine_coon_in_grass_II.jpg" target="_blank" rel="noopener noreferrer">Cobaltxstrike</a>, CC0</li>
+            <li>Кошка: <a href="https://commons.wikimedia.org/wiki/File:Cholula,_Mexico_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">Luis Mézquita</a>, CC0 (Unsplash)</li>
+            <li>Кролик: <a href="https://commons.wikimedia.org/wiki/File:2007-03-20Teddywidderbaby01.jpg" target="_blank" rel="noopener noreferrer">Wildfeuer</a>, CC BY-SA 3.0</li>
+            <li>Морская свинка: <a href="https://commons.wikimedia.org/wiki/File:A_white,_orange_and_black_guinea_pig.jpg" target="_blank" rel="noopener noreferrer">Rex tremendae majestatis</a>, CC BY-SA 4.0</li>
+            <li>Волнистый попугайчик: <a href="https://commons.wikimedia.org/wiki/File:Budgerigar_perched_on_a_human_hand.jpg" target="_blank" rel="noopener noreferrer">Md. Osman Goni</a>, CC BY 4.0</li>
+            <li>Попугай ара: <a href="https://commons.wikimedia.org/wiki/File:Guacamaya_bandera_-_Ara_macao.jpg" target="_blank" rel="noopener noreferrer">Biodiego88</a>, CC BY 4.0</li>
+          </ul>
+          <p>Фото взяты с Wikimedia Commons и уменьшены для сайта.</p>
+        </details>
       </div>
     </section>
 
     <section class="section" id="contacts">
-      <div class="wrap contact-card">
+      <div class="wrap contact-card" data-reveal>
         <div>
-          <h2>Запись</h2>
+          <p class="eyebrow eyebrow-light">Запись</p>
+          <h2>Позвоните — врач приедет</h2>
           <p>Позвоните или напишите в мессенджер. Заявки с сайта никуда не отправляются: время согласуете напрямую.</p>
-          <p class="phone-line"><a class="js-phone" href="tel:+70000000000">+7 (000) 000-00-00</a></p>
-          <p class="contact-row" id="address-row"><span>Адрес</span> <span class="js-address">Адрес клиники</span></p>
+          <p class="phone-line"><a class="js-phone js-phone-number" href="tel:+79801386784">+7 (980) 138-67-84</a></p>
+          <p class="contact-row" id="address-row" hidden><span>Адрес</span> <span class="js-address"></span></p>
+          <p class="contact-row" id="hours-row" hidden><span>Часы работы</span> <span class="js-hours"></span></p>
           <p class="contact-hours">Обычный выезд в пределах МКАД — с 10:00 до 22:00. Ночной, экстренный и выезд за МКАД указаны в прайсе отдельно.</p>
         </div>
         <div class="contact-actions">
-          <a class="btn btn-primary js-phone" href="tel:+70000000000">Позвонить</a>
+          <a class="btn btn-call js-phone" href="tel:+79801386784">Позвонить</a>
           <a class="btn btn-ghost js-tg" href="https://t.me/username" target="_blank" rel="noopener noreferrer">Telegram</a>
           <a class="btn btn-ghost js-wa" href="https://wa.me/70000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
@@ -173,12 +245,23 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p class="footer-name js-clinic">Название клиники</p>
-      <p>Выездная ветеринарная помощь. <span class="js-area">Москва и за МКАД</span>.</p>
-      <p>Цены опубликованы как в прайсе. В стоимость вызова входит только приезд врача.</p>
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name js-clinic">Название клиники</p>
+        <p>Выездная ветеринарная помощь. <span class="js-area">Москва и за МКАД</span>.</p>
+      </div>
+      <div class="footer-contact">
+        <a class="footer-phone js-phone js-phone-number" href="tel:+79801386784">+7 (980) 138-67-84</a>
+        <a class="btn btn-call js-phone" href="tel:+79801386784">Позвонить</a>
+      </div>
+      <p class="footer-note">Цены опубликованы как в прайсе. В стоимость вызова входит только приезд врача.</p>
     </div>
   </footer>
+
+  <a class="call-fab js-phone" href="tel:+79801386784" aria-label="Позвонить в клинику">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+    <span>Позвонить</span>
+  </a>
 
   <dialog id="lightbox" aria-label="Фото">
     <div class="lightbox-bar">
