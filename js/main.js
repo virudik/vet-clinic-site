@@ -281,6 +281,7 @@
     bindPhones(tel, site.phoneDisplay || "");
     bindExternal(".js-tg", safeHttp(site.telegramUrl), site.telegramLabel || "Telegram");
     bindExternal(".js-wa", safeHttp(site.whatsappUrl), site.whatsappLabel || "WhatsApp");
+    bindExternal(".js-vk", safeHttp(site.vkUrl), site.vkLabel || "ВКонтакте");
 
     var hero = document.querySelector(".js-hero-img");
     var image = site.heroImage || {};
@@ -296,6 +297,10 @@
 
     var name = site.clinicName || "Название клиники";
     document.title = (site.heroTitle || "Врач приезжает на дом") + " — " + name;
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", document.title);
+    var ogName = document.querySelector('meta[property="og:site_name"]');
+    if (ogName) ogName.setAttribute("content", name);
 
     renderGallery(site.gallery || []);
     decorateGroups();

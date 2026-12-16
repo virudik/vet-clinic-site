@@ -751,6 +751,8 @@ a { color: var(--teal-dark); }
   text-decoration: none;
 }
 .footer-note { margin: 0; font-size: 0.92rem; color: #9fc3be; }
+.footer-vk { color: var(--sun); font-weight: 700; text-decoration: none; }
+.footer-vk:hover { text-decoration: underline; }
 
 /* Mobile sticky call */
 .call-fab {
@@ -825,8 +827,12 @@ dialog::backdrop { background: rgba(8, 30, 28, 0.84); }
   outline-offset: 2px;
 }
 
+/* Закреплённая кнопка «Позвонить» видна до 900px — оставляем под неё место внизу страницы */
+@media (max-width: 899px) {
+  body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+}
+
 @media (max-width: 699px) {
-  body { padding-bottom: 76px; }
   .hero-figure img { height: 380px; }
   .float-price { left: -0.2rem; top: 4%; }
 }
@@ -857,8 +863,11 @@ dialog::backdrop { background: rgba(8, 30, 28, 0.84); }
 
 @media (min-width: 900px) {
   .brand { flex: 0 1 auto; margin-right: auto; }
+  /* Длинное название переносится на две строки, чтобы кнопка «Позвонить» оставалась в одной строке шапки */
+  .brand-name { max-width: 15.5rem; }
+
   .nav-mobile { display: none; }
-  .nav-desktop { display: flex; gap: 1.2rem; align-items: center; }
+  .nav-desktop { display: flex; gap: 1rem; align-items: center; }
   .header-phone { display: inline; }
   .hero { padding: 3rem 0 3.6rem; }
   .hero-grid {
@@ -876,6 +885,11 @@ dialog::backdrop { background: rgba(8, 30, 28, 0.84); }
   }
   .section { padding: 3.6rem 0; }
   .call-fab { display: none; }
+}
+
+/* 900–1099px: номер в шапке скрыт (он есть на первом экране), иначе с длинным названием кнопка «Позвонить» переносится на вторую строку */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .header-phone { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

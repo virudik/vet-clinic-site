@@ -69,6 +69,13 @@ content:
       - name: whatsappLabel
         label: Подпись кнопки WhatsApp
         type: string
+      - name: vkUrl
+        label: Ссылка на ВКонтакте
+        type: string
+        description: 'https://vk.ru/club244156852. Если пусто, кнопка «ВКонтакте» на сайте не показывается.'
+      - name: vkLabel
+        label: Подпись кнопки ВКонтакте
+        type: string
       - name: heroImage
         label: Фото первого экрана
         type: object

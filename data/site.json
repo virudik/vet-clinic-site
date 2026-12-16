@@ -1,5 +1,5 @@
 {
-  "clinicName": "Название клиники",
+  "clinicName": "Ветеринарная служба — Лучший Друг",
   "area": "Москва и за МКАД",
   "heroTitle": "Врач приезжает на дом",
   "heroLead": "Осмотр, диагностика и помощь питомцу дома — без поездки в клинику.",
@@ -10,6 +10,8 @@
   "telegramLabel": "Telegram",
   "whatsappUrl": "https://wa.me/70000000000",
   "whatsappLabel": "WhatsApp",
+  "vkUrl": "https://vk.ru/club244156852",
+  "vkLabel": "ВКонтакте",
   "address": "Адрес клиники",
   "hours": "",
   "heroImage": {
